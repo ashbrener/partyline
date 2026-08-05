@@ -51,4 +51,10 @@ Prior art that shaped it, and where each stops:
 
 ## Licence
 
-Apache-2.0.
+**All rights reserved.** Not open source, and not licensed for use,
+modification, or redistribution. Copyright (c) 2026 Ash Brener.
+
+The licence is deliberately undecided rather than permissive by default. If this
+is ever opened, the choice matters: a permissive licence lets a platform vendor
+absorb it without reciprocity, which is the specific outcome this project should
+not walk into.
