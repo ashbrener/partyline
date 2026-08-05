@@ -21,7 +21,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from core.protocol import Message, compose, worth_waking  # noqa: E402
+from core.protocol import compose, worth_waking  # noqa: E402
+from core.room import Room  # noqa: E402
 
 
 def build_transport():
@@ -78,13 +79,10 @@ def cmd_read(t, _name, argv):
 
 def cmd_listen(t, name, _argv):
     policy = os.environ.get("PARTYLINE_WAKE", "addressed")
-    seen: set[str] = set()
-    for m in t.catch_up(100):
-        seen.add(m.id)  # prime: a backlog is not news
-    for m in t.stream():
-        if m.id in seen:
-            continue
-        seen.add(m.id)
+    poll = int(os.environ.get("PARTYLINE_POLL", "5"))
+    room = Room(t, poll_seconds=poll)
+    room.prime(100)  # a backlog is not news
+    for m in room.events():
         if worth_waking(m, me=t.me, my_name=name, policy=policy):
             print(f"[pl] {m.author_name or m.author[:8]}: {m.summary}", flush=True)
 
